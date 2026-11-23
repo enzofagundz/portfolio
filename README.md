@@ -1,76 +1,29 @@
-# Nuxt 3 Minimal Starter
+# Enzo Fagundes — Portfolio
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+This portfolio uses Nuxt 4 and npm. Use Node.js `^22.22.3 || ^24.15.0 || >=26`.
 
-## Setup
-
-Make sure to install the dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+```sh
+npm ci
 npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+The development server runs at `http://localhost:3000`. To build and preview it:
 
-Build the application for production:
-
-```bash
-# npm
+```sh
 npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-"# portfolio-2"
+## Vercel configuration
+
+Deploy as a Nuxt server application, not a static export. Set these environment variables in the Vercel environments you use (or in an untracked `.env` for local development):
+
+| Variable | Example placeholder | When used |
+| --- | --- | --- |
+| `NUXT_DASHBOARD_USERNAME` | `example-user` | Server runtime; required to access `/dashboard` |
+| `NUXT_DASHBOARD_PASSWORD` | `replace-with-a-unique-password` | Server runtime; required to access `/dashboard` |
+| `VITE_FORMSQUASH_KEY` | `example-form-key` | Build time; public Formsquash form key for the contact page |
+
+The dashboard rejects requests unless both credentials are configured. Serve it over HTTPS in deployed environments; Basic Auth does not encrypt credentials.
+
+The previous dashboard credentials were committed to Git. Treat them as exposed, rotate them anywhere they were used, and do not reuse them here.

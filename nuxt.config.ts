@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  srcDir: ".",
   devtools: { enabled: true },
   css: ["~/assets/css/tailwind.css"],
   ssr: true,
@@ -11,17 +12,24 @@ export default defineNuxtConfig({
 
   modules: [
     "@nuxtjs/tailwindcss",
-    "@pinia/nuxt",
     "@nuxtjs/google-fonts",
-    "nuxt-icon",
-    "@vueuse/nuxt",
+    "@nuxt/icon",
     "@nuxt/image",
     "@nuxtjs/seo",
-    "@kgierke/nuxt-basic-auth",
-    "@nuxt/content",
     "nuxt-svgo",
-    "@nuxtjs/robots",
   ],
+
+  icon: {
+    provider: "server",
+    fallbackToApi: false,
+    serverBundle: {
+      collections: ["basil", "brandico", "eva", "heroicons-solid", "mdi", "simple-icons"],
+    },
+  },
+  ogImage: { enabled: false },
+  linkChecker: { enabled: false },
+  aiReady: false,
+  skewProtection: false,
 
   svgo: {
     autoImportPath: "./assets/img/",
@@ -29,8 +37,8 @@ export default defineNuxtConfig({
 
   postcss: {
     plugins: {
-      tailwindcss: {},
       autoprefixer: {},
+      "tailwindcss/nesting": false,
     },
   },
 
@@ -56,15 +64,12 @@ export default defineNuxtConfig({
     },
   },
 
-  basicAuth: {
-    enabled: true,
-    users: [
-      {
-        username: "admin",
-        password: "admin",
-      },
-    ],
-    allowedRoutes: ["^(?!.*dashboard).*$"],
+  routeRules: {
+    "/dashboard": { prerender: false, robots: false },
+  },
+  runtimeConfig: {
+    dashboardUsername: "",
+    dashboardPassword: "",
   },
 
   compatibilityDate: "2024-07-29",

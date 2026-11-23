@@ -1,7 +1,6 @@
 <template>
   <div>
-    <div v-if="!project" class="container">"Carregando...</div>
-    <div class="container space-y-10" v-else>
+    <div class="container space-y-10">
       <div class="container space-y-2">
         <h1 class="text-2xl lg:text-4xl font-medium text-left text-base-content">
           {{ project.title }}
@@ -16,11 +15,7 @@
       </div>
       <div class="container space-y-8">
         <p class="text-base mb-4 text-justify indent-8">
-          <ContentQuery path="/projects" :where="{ id: projectId }" v-slot="{ data }">
-            <ContentRenderer :content="data">
-              {{ data[0].description }}
-            </ContentRenderer>
-          </ContentQuery>
+          {{ description.description }}
         </p>
         <div>
           <h2 class="text-lg font-medium mb-4">Tecnologias usadas:</h2>
@@ -72,13 +67,22 @@
 definePageMeta({
   title: "Projeto",
   description: "Conheça mais sobre o projeto",
+  key: (route) => String(route.params.id),
 });
 
-const route = useRoute();
-const projectId = Number(route.params.id);
+const descriptions = import.meta.glob<{ id: number; description: string }>(
+  "../../content/projects/*.project.json",
+  { eager: true, import: "default" },
+);
 
-const projectsComposable = useProject();
-const project = projectsComposable.getProjectById(projectId);
+const id = useRoute().params.id;
+const projectId = typeof id === "string" && /^[1-9]\d*$/.test(id) ? Number(id) : NaN;
+const project = useProject().getProjectById(projectId);
+const description = Object.values(descriptions).find(({ id }) => id === projectId);
+
+if (!project || !description) {
+  throw createError({ statusCode: 404, statusMessage: "Project not found", fatal: true });
+}
 </script>
 
 <style scoped></style>
